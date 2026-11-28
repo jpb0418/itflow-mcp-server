@@ -68,6 +68,37 @@ CLIENT_ID = _client_id()
 
 MODULES: tuple[ModuleSpec, ...] = (
     ModuleSpec(
+        name="ticket_replies",
+        purpose="Read and create ticket notes and replies.",
+        functions=(
+            _read(
+                (
+                    CLIENT_ID,
+                    f("ticket_id", "int", "Ticket ID."),
+                    f("ticket_reply_id", "int", "Reply ID."),
+                    f("type", "str", "Internal, Public or Client."),
+                    f("limit", "int", "Maximum records.", default=50),
+                    f("offset", "int", "Pagination offset.", default=0),
+                )
+            ),
+            FunctionSpec(
+                "create",
+                "Add a note or reply to an existing ticket.",
+                fields=(
+                    CLIENT_ID,
+                    f("ticket_id", "int", "Ticket ID.", required=True),
+                    f("ticket_reply", "str", "Note content.", required=True),
+                    f("ticket_reply_type", "str",
+                      "Internal or Public.", default="Internal"),
+                    f("ticket_reply_time_worked", "str",
+                      "Time worked in HH:MM:SS format."),
+                    f("ticket_status", "int",
+                      "Optional new ticket status."),
+                ),
+            ),
+        ),
+    ),
+    ModuleSpec(
         name="assets",
         purpose="Computer and equipment inventory management.",
         functions=(
